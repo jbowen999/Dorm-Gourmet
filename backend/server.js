@@ -69,6 +69,17 @@ app.get("/{*splat}", (_req, res) => {
   res.sendFile(path.join(distDir, "index.html"));
 });
 
+// Errors from async route handlers (Express 5 forwards them here) and
+// malformed JSON bodies get a JSON response instead of an HTML error page.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "Request body is not valid JSON." });
+  }
+  console.error(err);
+  res.status(500).json({ error: "Something went wrong on the server." });
+});
+
 try {
   await connect();
   await Promise.all([ensureUserIndexes(), ensureReviewIndexes()]);
