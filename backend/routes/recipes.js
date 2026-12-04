@@ -21,7 +21,7 @@ function requireAuth(req, res, next) {
   }
   next();
 }
-
+ 
 function isNonEmptyStringArray(value) {
   return (
     Array.isArray(value) &&
