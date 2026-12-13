@@ -1,1 +1,5 @@
-/* NotFound uses only the global base styles from index.css; page-specific rules go here. */
+.not-found {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}

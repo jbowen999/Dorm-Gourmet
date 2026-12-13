@@ -113,9 +113,9 @@ export default function ReviewForm({
     undefined;
 
   return (
-    <form className="review-form" onSubmit={handleSubmit} noValidate>
+    <form className="review-form card" onSubmit={handleSubmit} noValidate>
       {formError && (
-        <p className="review-form-alert" role="alert">
+        <p className="alert" role="alert">
           {formError}
         </p>
       )}
@@ -168,12 +168,12 @@ export default function ReviewForm({
         aria-describedby={describedBy("equipmentUsed", "review-equipment-hint")}
       >
         <legend>Equipment used</legend>
-        <p id="review-equipment-hint" className="review-form-hint">
+        <p id="review-equipment-hint" className="field-hint">
           What did you actually cook it with?
         </p>
         <div className="review-form-options">
           {EQUIPMENT.map(({ value, label, icon }) => (
-            <label key={value} className="review-form-option">
+            <label key={value} className="choice">
               <input
                 type="checkbox"
                 name="equipmentUsed"
@@ -210,10 +210,7 @@ export default function ReviewForm({
           aria-invalid={Boolean(errors.comment)}
           aria-describedby={describedBy("comment", "review-comment-count")}
         />
-        <p
-          id="review-comment-count"
-          className="review-form-hint review-form-count"
-        >
+        <p id="review-comment-count" className="field-hint review-form-count">
           {comment.length} / {MAX_COMMENT_LENGTH}
         </p>
         {errors.comment && (
@@ -223,7 +220,10 @@ export default function ReviewForm({
         )}
       </div>
 
-      <div className="review-form-actions">
+      <div className="button-row">
+        <button type="submit" className="btn" disabled={submitting}>
+          {submitting ? "Saving…" : submitLabel}
+        </button>
         <button
           type="button"
           className="btn btn-secondary"
@@ -231,9 +231,6 @@ export default function ReviewForm({
           disabled={submitting}
         >
           Cancel
-        </button>
-        <button type="submit" className="btn" disabled={submitting}>
-          {submitting ? "Saving…" : submitLabel}
         </button>
       </div>
     </form>

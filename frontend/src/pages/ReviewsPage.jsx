@@ -7,6 +7,7 @@ import ReviewList from "../components/ReviewList.jsx";
 import { EQUIPMENT_VALUES } from "../constants/equipment.js";
 import { pluralize } from "../utils/format.js";
 import { toQueryString } from "../utils/query.js";
+import { useDocumentTitle } from "../utils/useDocumentTitle.js";
 import "./ReviewsPage.css";
 
 const PAGE_SIZE = 10;
@@ -40,6 +41,7 @@ export default function ReviewsPage() {
   const params = readParams(searchParams);
   const { q, equipment, minRating, sort, page } = params;
   const equipmentKey = equipment.join(",");
+  useDocumentTitle("Reviews");
 
   const requestQs = toQueryString({
     q,
@@ -101,7 +103,13 @@ export default function ReviewsPage() {
 
   return (
     <div className="reviews-page">
-      <h1 className="reviews-page-title">Reviews</h1>
+      <header className="reviews-page-header">
+        <h1>Reviews</h1>
+        <p className="page-intro">
+          See how recipes turned out for other students. Filter by the equipment
+          they cooked with to find reviews from people with your setup.
+        </p>
+      </header>
 
       <div className="reviews-page-body">
         <ReviewFilters
@@ -169,7 +177,7 @@ export default function ReviewsPage() {
           </div>
 
           {error ? (
-            <p className="reviews-page-error" role="alert">
+            <p className="alert" role="alert">
               {error}
             </p>
           ) : (

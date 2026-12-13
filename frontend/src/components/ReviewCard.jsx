@@ -13,14 +13,14 @@ export default function ReviewCard({ review, showRecipe = true }) {
   const edited = review.updatedAt && review.updatedAt !== review.createdAt;
 
   return (
-    <article className="review-card">
+    <article className="review-card card">
       <header className="review-card-header">
-        <StarRating rating={review.rating} />
         {showRecipe && (
           <h3 className="review-card-recipe">
             <Link to={`/recipes/${review.recipeId}`}>{review.recipeTitle}</Link>
           </h3>
         )}
+        <StarRating rating={review.rating} />
       </header>
 
       <p className="review-card-comment">“{review.comment}”</p>

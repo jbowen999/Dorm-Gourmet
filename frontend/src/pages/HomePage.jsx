@@ -4,6 +4,7 @@ import { api } from "../api.js";
 import EquipmentBadge from "../components/EquipmentBadge.jsx";
 import StarRating from "../components/StarRating.jsx";
 import { EQUIPMENT } from "../constants/equipment.js";
+import { useDocumentTitle } from "../utils/useDocumentTitle.js";
 import "./HomePage.css";
 
 const STEPS = [
@@ -21,8 +22,10 @@ const STEPS = [
 export default function HomePage() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
-  const [recent, setRecent] = useState([]);
+  // null until the first load finishes, so "No reviews yet" doesn't flash.
+  const [recent, setRecent] = useState(null);
   const [recentError, setRecentError] = useState(false);
+  useDocumentTitle("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -42,10 +45,15 @@ export default function HomePage() {
 
   return (
     <div className="home">
-      <section className="home-hero" aria-labelledby="home-title">
+      <section className="home-hero card" aria-labelledby="home-title">
+        <p className="eyebrow">Cooking without a kitchen</p>
         <h1 id="home-title">
           Real recipes for a microwave, a hot plate, or a mini-fridge.
         </h1>
+        <p className="page-intro">
+          Every recipe lists the equipment it needs, how long it takes, and what
+          it costs. Reviews tell you if it worked for someone with your setup.
+        </p>
 
         <form className="home-search" role="search" onSubmit={handleSearch}>
           <label htmlFor="home-search-input" className="visually-hidden">
@@ -63,8 +71,10 @@ export default function HomePage() {
           </button>
         </form>
 
-        <h2 className="home-equipment-title">What do you have?</h2>
-        <ul className="home-equipment">
+        <h2 id="home-equipment-title" className="home-equipment-title">
+          Or browse by what you have
+        </h2>
+        <ul className="home-equipment" aria-labelledby="home-equipment-title">
           {EQUIPMENT.map(({ value, label, icon }) => (
             <li key={value}>
               <Link
@@ -90,32 +100,43 @@ export default function HomePage() {
         </ol>
       </section>
 
-      <section aria-labelledby="home-recent-title">
+      <section className="home-recent" aria-labelledby="home-recent-title">
         <div className="home-recent-header">
           <h2 id="home-recent-title">Recently reviewed</h2>
-          <Link to="/reviews">All reviews ›</Link>
+          <Link to="/reviews">
+            All reviews <span aria-hidden="true">›</span>
+          </Link>
         </div>
 
-        {recentError && <p>Couldn&apos;t load recent reviews.</p>}
-        {!recentError && recent.length === 0 && <p>No reviews yet.</p>}
+        {recentError && (
+          <p className="alert" role="alert">
+            Couldn&apos;t load recent reviews.
+          </p>
+        )}
 
-        <ul className="home-recent">
-          {recent.map((review) => (
-            <li key={review._id} className="home-recent-card">
-              <Link to={`/reviews/${review._id}`} className="home-recent-title">
-                {review.recipeTitle}
-              </Link>
-              <StarRating rating={review.rating} />
-              <p className="home-recent-comment">“{review.comment}”</p>
-              <div className="home-recent-meta">
-                {review.equipmentUsed.map((e) => (
-                  <EquipmentBadge key={e} value={e} />
-                ))}
-                <span>by {review.authorName}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {recent?.length === 0 && <p className="empty-state">No reviews yet.</p>}
+
+        {recent?.length > 0 && (
+          <ul>
+            {recent.map((review) => (
+              <li key={review._id} className="home-recent-card card">
+                <h3 className="home-recent-title">
+                  <Link to={`/reviews/${review._id}`}>
+                    {review.recipeTitle}
+                  </Link>
+                </h3>
+                <StarRating rating={review.rating} />
+                <p className="home-recent-comment">“{review.comment}”</p>
+                <div className="home-recent-meta">
+                  {review.equipmentUsed.map((e) => (
+                    <EquipmentBadge key={e} value={e} />
+                  ))}
+                  <span>by {review.authorName}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );

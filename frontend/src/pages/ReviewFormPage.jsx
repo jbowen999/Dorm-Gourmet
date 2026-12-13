@@ -10,6 +10,7 @@ import { api } from "../api.js";
 import { useAuth } from "../AuthContext.jsx";
 import ReviewForm from "../components/ReviewForm.jsx";
 import { EQUIPMENT_VALUES } from "../constants/equipment.js";
+import { useDocumentTitle } from "../utils/useDocumentTitle.js";
 import "./ReviewFormPage.css";
 
 /**
@@ -37,6 +38,7 @@ export default function ReviewFormPage() {
   const loading = loadPath !== null && result.path !== loadPath;
   const data = loading ? null : result.data;
   const error = loading ? null : result.error;
+  useDocumentTitle(isEdit ? "Edit review" : "Write a review");
 
   useEffect(() => {
     if (!loadPath) return undefined;
@@ -81,7 +83,7 @@ export default function ReviewFormPage() {
 
   if (error) {
     return (
-      <p className="review-form-page-error" role="alert">
+      <p className="alert" role="alert">
         {error}
       </p>
     );
@@ -132,16 +134,20 @@ export default function ReviewFormPage() {
 
   return (
     <section className="review-form-page">
-      <Link to={backTo} className="review-form-page-back">
-        ‹ Back
+      <Link to={backTo} className="back-link">
+        <span aria-hidden="true">‹</span>{" "}
+        {isEdit ? "Back to your review" : "Back to the recipe"}
       </Link>
       <header>
-        <p className="review-form-page-eyebrow">
-          {isEdit ? "Edit your review of" : "Write a review of"}
-        </p>
-        <h1 className="review-form-page-title">
+        <h1>
+          <span className="eyebrow">
+            {isEdit ? "Edit your review of" : "Write a review of"}
+          </span>
           <Link to={`/recipes/${recipe.id}`}>{recipe.title}</Link>
         </h1>
+        <p className="page-intro">
+          Rate it, check what you cooked it with, and tell others how it went.
+        </p>
       </header>
 
       <ReviewForm
@@ -160,7 +166,7 @@ function Message({ title, children }) {
   return (
     <section className="review-form-page">
       <h1>{title}</h1>
-      <p>{children}</p>
+      <p className="page-intro">{children}</p>
     </section>
   );
 }

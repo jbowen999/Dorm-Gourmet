@@ -6,6 +6,7 @@ import Pagination from "../components/Pagination.jsx";
 import { EQUIPMENT, EQUIPMENT_VALUES } from "../constants/equipment.js";
 import { pluralize } from "../utils/format.js";
 import { toQueryString } from "../utils/query.js";
+import { useDocumentTitle } from "../utils/useDocumentTitle.js";
 import "./RecipeList.css";
 
 const KEYWORD_DEBOUNCE_MS = 300;
@@ -43,6 +44,7 @@ export default function RecipeList() {
   const [searchParams, setSearchParams] = useSearchParams();
   const params = readParams(searchParams);
   const { q, equipment, maxPrepTime, maxCost, sort, page } = params;
+  useDocumentTitle("Recipes");
 
   const requestQs = toQueryString({
     keyword: q,
@@ -132,17 +134,23 @@ export default function RecipeList() {
 
   return (
     <div className="recipe-list">
-      <h1 className="recipe-list-title">Recipes</h1>
+      <header className="recipe-list-header">
+        <h1>Recipes</h1>
+        <p className="page-intro">
+          Pick the equipment you have and set a time and budget limit. Results
+          update as you type.
+        </p>
+      </header>
 
       <div className="recipe-list-body">
-        <aside
-          className="recipe-filters"
+        <section
+          className="recipe-filters card"
           aria-labelledby="recipe-filters-title"
         >
           <h2 id="recipe-filters-title" className="recipe-filters-title">
             Filters
           </h2>
-          <label className="recipe-filters-field">
+          <label className="field">
             Search
             <input
               type="search"
@@ -151,7 +159,7 @@ export default function RecipeList() {
               placeholder="Title or ingredient…"
             />
           </label>
-          <label className="recipe-filters-field">
+          <label className="field">
             Equipment
             <select
               value={equipment}
@@ -165,7 +173,7 @@ export default function RecipeList() {
               ))}
             </select>
           </label>
-          <label className="recipe-filters-field">
+          <label className="field">
             Max prep time (minutes)
             <input
               type="number"
@@ -176,7 +184,7 @@ export default function RecipeList() {
               onChange={(e) => updateParams({ maxPrepTime: e.target.value })}
             />
           </label>
-          <label className="recipe-filters-field">
+          <label className="field">
             Max cost ($)
             <input
               type="number"
@@ -195,9 +203,15 @@ export default function RecipeList() {
           >
             Clear filters
           </button>
-        </aside>
+        </section>
 
-        <section className="recipe-list-results" aria-label="Results">
+        <section
+          className="recipe-list-results"
+          aria-labelledby="recipe-results-title"
+        >
+          <h2 id="recipe-results-title" className="visually-hidden">
+            Results
+          </h2>
           <div className="recipe-list-toolbar">
             <p className="recipe-list-count" aria-live="polite">
               {data && !error && pluralize(data.totalCount, "recipe")}
@@ -218,7 +232,7 @@ export default function RecipeList() {
           </div>
 
           {error ? (
-            <p className="recipe-list-error" role="alert">
+            <p className="alert" role="alert">
               {error}
             </p>
           ) : (
@@ -229,8 +243,9 @@ export default function RecipeList() {
               {!data ? (
                 <p className="recipe-list-status">Loading recipes…</p>
               ) : data.recipes.length === 0 ? (
-                <p className="recipe-list-status">
-                  No recipes match your filters.
+                <p className="empty-state">
+                  No recipes match your filters. Try a higher time or cost
+                  limit, or clear the filters.
                 </p>
               ) : (
                 <ul className="recipe-cards">
@@ -238,7 +253,7 @@ export default function RecipeList() {
                     <li key={recipe.id}>
                       <Link
                         to={`/recipes/${recipe.id}`}
-                        className="recipe-card"
+                        className="recipe-card card"
                       >
                         <h3 className="recipe-card-title">{recipe.title}</h3>
                         <p className="recipe-card-meta">

@@ -8,7 +8,7 @@ export default function ReviewList({
   emptyMessage = "No reviews match these filters.",
 }) {
   if (reviews.length === 0) {
-    return <p className="review-list-empty">{emptyMessage}</p>;
+    return <p className="empty-state">{emptyMessage}</p>;
   }
 
   return (

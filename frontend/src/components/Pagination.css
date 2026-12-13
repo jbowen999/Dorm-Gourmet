@@ -2,13 +2,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.pagination button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
 }
 
 .pagination-status {

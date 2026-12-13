@@ -104,12 +104,12 @@ export default function RecipeReviews({ recipeId }) {
           )}
         </div>
         <Link to={writeLink} className="btn">
-          + Write a review
+          <span aria-hidden="true">+</span> Write a review
         </Link>
       </header>
 
       {summary.data && total === 0 ? (
-        <p className="recipe-reviews-empty">
+        <p className="empty-state">
           No reviews yet. <Link to={writeLink}>Be the first to try it</Link> and
           say how it went.
         </p>
@@ -151,7 +151,7 @@ export default function RecipeReviews({ recipeId }) {
           )}
 
           {list.error ? (
-            <p className="recipe-reviews-error" role="alert">
+            <p className="alert" role="alert">
               Couldn&apos;t load reviews. Please try again.
             </p>
           ) : list.data ? (

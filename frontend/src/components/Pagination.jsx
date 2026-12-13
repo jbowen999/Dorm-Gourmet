@@ -12,7 +12,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
       >
-        ‹ Prev
+        <span aria-hidden="true">‹</span> Previous
       </button>
       <span className="pagination-status" aria-live="polite">
         Page {page} of {totalPages}
@@ -23,7 +23,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
       >
-        Next ›
+        Next <span aria-hidden="true">›</span>
       </button>
     </nav>
   );

@@ -5,5 +5,5 @@
 }
 
 .star-rating-empty {
-  color: var(--color-muted);
+  color: var(--color-star-empty);
 }

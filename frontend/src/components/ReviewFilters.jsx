@@ -28,7 +28,10 @@ export default function ReviewFilters({
   const hasFilters = equipment.length > 0 || minRating > 0;
 
   return (
-    <aside className="review-filters" aria-labelledby="review-filters-title">
+    <section
+      className="review-filters card"
+      aria-labelledby="review-filters-title"
+    >
       <h2 id="review-filters-title" className="review-filters-title">
         Filters
       </h2>
@@ -36,7 +39,7 @@ export default function ReviewFilters({
       <fieldset className="review-filters-group">
         <legend>Equipment used</legend>
         {EQUIPMENT.map(({ value, label, icon }) => (
-          <label key={value} className="review-filters-option">
+          <label key={value} className="choice">
             <input
               type="checkbox"
               checked={equipment.includes(value)}
@@ -50,7 +53,7 @@ export default function ReviewFilters({
       <fieldset className="review-filters-group">
         <legend>Minimum rating</legend>
         {RATING_OPTIONS.map(({ value, label }) => (
-          <label key={value} className="review-filters-option">
+          <label key={value} className="choice">
             <input
               type="radio"
               name="minRating"
@@ -71,7 +74,7 @@ export default function ReviewFilters({
       >
         Clear filters
       </button>
-    </aside>
+    </section>
   );
 }
 

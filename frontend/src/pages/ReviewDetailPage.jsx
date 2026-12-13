@@ -5,6 +5,7 @@ import { useAuth } from "../AuthContext.jsx";
 import EquipmentBadge from "../components/EquipmentBadge.jsx";
 import StarRating from "../components/StarRating.jsx";
 import { formatDate } from "../utils/format.js";
+import { useDocumentTitle } from "../utils/useDocumentTitle.js";
 import "./ReviewDetailPage.css";
 
 export default function ReviewDetailPage() {
@@ -22,6 +23,14 @@ export default function ReviewDetailPage() {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
   const cancelDeleteRef = useRef(null);
+
+  useDocumentTitle(
+    loading
+      ? "Loading review"
+      : review
+        ? `Review of ${review.recipeTitle}`
+        : "Review not found",
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -77,7 +86,7 @@ export default function ReviewDetailPage() {
 
   if (error) {
     return (
-      <p className="review-detail-error" role="alert">
+      <p className="alert" role="alert">
         {error}
       </p>
     );
@@ -88,14 +97,14 @@ export default function ReviewDetailPage() {
 
   return (
     <article className="review-detail">
-      <Link to="/reviews" className="review-detail-back">
-        ‹ Back to reviews
+      <Link to="/reviews" className="back-link">
+        <span aria-hidden="true">‹</span> Back to reviews
       </Link>
 
       <header className="review-detail-header">
         <div>
-          <p className="review-detail-eyebrow">Review of</p>
-          <h1 className="review-detail-title">
+          <h1>
+            <span className="eyebrow">Review of</span>
             {review.recipeExists ? (
               <Link to={`/recipes/${review.recipeId}`}>
                 {review.recipeTitle}
@@ -112,7 +121,7 @@ export default function ReviewDetailPage() {
         </div>
 
         {isOwner && !confirmingDelete && (
-          <div className="review-detail-actions">
+          <div className="button-row">
             <Link to={`/reviews/${id}/edit`} className="btn btn-secondary">
               Edit
             </Link>
@@ -141,7 +150,7 @@ export default function ReviewDetailPage() {
               {deleteError}
             </p>
           )}
-          <div className="review-detail-actions">
+          <div className="button-row">
             <button
               type="button"
               className="btn btn-danger"
@@ -171,7 +180,7 @@ export default function ReviewDetailPage() {
         <span>{review.rating} / 5</span>
       </div>
 
-      <dl className="review-detail-meta">
+      <dl className="review-detail-meta card">
         <div>
           <dt>Equipment used</dt>
           <dd>
