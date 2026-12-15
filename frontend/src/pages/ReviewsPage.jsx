@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 import Pagination from "../components/Pagination.jsx";
@@ -38,6 +38,7 @@ function readParams(searchParams) {
 
 export default function ReviewsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const searchInputRef = useRef(null);
   const params = readParams(searchParams);
   const { q, equipment, minRating, sort, page } = params;
   const equipmentKey = equipment.join(",");
@@ -117,7 +118,12 @@ export default function ReviewsPage() {
           minRating={minRating}
           onEquipmentChange={(value) => updateParams({ equipment: value })}
           onMinRatingChange={(value) => updateParams({ minRating: value })}
-          onClear={() => updateParams({ equipment: [], minRating: 0 })}
+          onClear={() => {
+            updateParams({ equipment: [], minRating: 0 });
+            // Clear filters disables itself once nothing is filtered; move
+            // focus to Search so it doesn't fall to <body>.
+            searchInputRef.current?.focus();
+          }}
         />
 
         <section
@@ -139,6 +145,7 @@ export default function ReviewsPage() {
             {/* key resets the box when q changes via back/forward or a link */}
             <input
               key={q}
+              ref={searchInputRef}
               id="reviews-search"
               name="q"
               type="search"

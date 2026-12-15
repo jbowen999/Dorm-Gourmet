@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 import EquipmentBadge from "../components/EquipmentBadge.jsx";
@@ -42,6 +42,7 @@ function formatCost(cost) {
 
 export default function RecipeList() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const searchInputRef = useRef(null);
   const params = readParams(searchParams);
   const { q, equipment, maxPrepTime, maxCost, sort, page } = params;
   useDocumentTitle("Recipes");
@@ -128,6 +129,9 @@ export default function RecipeList() {
   function clearFilters() {
     setKeywordInput("");
     updateParams({ q: "", equipment: "", maxPrepTime: "", maxCost: "" });
+    // The button disables itself once nothing is filtered; move focus to
+    // Search so it doesn't fall to <body>.
+    searchInputRef.current?.focus();
   }
 
   const hasFilters = Boolean(q || equipment || maxPrepTime || maxCost);
@@ -153,6 +157,7 @@ export default function RecipeList() {
           <label className="field">
             Search
             <input
+              ref={searchInputRef}
               type="search"
               value={keywordInput}
               onChange={(e) => setKeywordInput(e.target.value)}
