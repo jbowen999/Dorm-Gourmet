@@ -141,7 +141,7 @@ npm run format    # Prettier, rewrites files in place
 - **Typography:** Fraunces (serif) for headings and DM Sans for text, on a 1.25 type scale.
 - **Keyboard:** everything works without a mouse. A skip link comes first, focus moves to the new page after navigation, Escape closes the mobile menu, and arrow keys change the star rating.
 - **axe:** axe-core (WCAG 2.2 AA + best practices) reports 0 violations on every page, in light and dark mode, at desktop and mobile widths.
-- **Usability study:** plan and results in [docs/USABILITY_STUDY.md](docs/USABILITY_STUDY.md).
+- **Usability study:** plan in [docs/USABILITY_STUDY.md](docs/USABILITY_STUDY.md).
 
 ## License
 
