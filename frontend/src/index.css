@@ -1,38 +1,85 @@
-/* Global tokens and base styles. Component styles live next to each component. */
+/*
+ * Global design tokens and base styles. Component styles live next to each
+ * component and only use the tokens below, so color, type and spacing stay
+ * consistent across the app. See docs/DESIGN.md, "Visual Design".
+ */
 :root {
-  --color-bg: #fbf8f3;
+  /* Kitchen palette: parchment background, espresso text, paprika brand,
+     basil for actions, tomato for destructive actions, honey for stars. */
+  --color-bg: #faf6ef;
+  --color-bg-subtle: #f3ece1;
   --color-surface: #ffffff;
-  --color-text: #1f1a17;
+  --color-text: #24201c;
   --color-muted: #5f5650;
   --color-border: #e4dcd2;
-  --color-accent: #b4441c;
-  --color-accent-hover: #93360f;
-  --color-accent-text: #ffffff;
-  --color-star: #a86400;
+  --color-input-border: #8c8078;
+  --color-brand: #b4441c;
+
+  /* Approve / primary actions, links and the active nav item. */
+  --color-primary: #2f6f4e;
+  --color-primary-hover: #22553b;
+  --color-on-primary: #ffffff;
+
+  /* Delete / destructive actions only. */
   --color-danger: #b42318;
+  --color-danger-hover: #8f1c13;
+  --color-on-danger: #ffffff;
+
+  --color-star: #a86400;
+  --color-star-empty: #8c8078;
   --color-focus: #1f5fbf;
 
-  --radius: 10px;
-  --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 2px 8px rgb(0 0 0 / 4%);
-  --content-width: 1100px;
+  /* Typography: Fraunces (serif display) for headings, DM Sans for text.
+     Sizes follow a 1.25 (major third) scale. */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body:
+    "DM Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size-xs: 0.8rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.563rem;
+  --font-size-2xl: 1.953rem;
+  --font-size-3xl: 2.441rem;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Spacing scale. Use these instead of one-off values. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius: 8px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgb(36 32 28 / 6%), 0 2px 8px rgb(36 32 28 / 5%);
+  --content-width: 1100px;
+  --reading-width: 46rem;
+  --control-height: 2.75rem;
 
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #16181d;
+    --color-bg: #17191d;
+    --color-bg-subtle: #23262c;
     --color-surface: #1f2228;
-    --color-text: #e6e8eb;
-    --color-muted: #9aa4af;
+    --color-text: #ece8e3;
+    --color-muted: #a8a19a;
     --color-border: #3a3f47;
-    --color-accent: #fb923c;
-    --color-accent-hover: #fdba74;
-    --color-accent-text: #16181d;
-    --color-star: #fbbf24;
+    --color-input-border: #7d766f;
+    --color-brand: #fb923c;
+    --color-primary: #74d19c;
+    --color-primary-hover: #a3e4bd;
+    --color-on-primary: #10241a;
     --color-danger: #f97066;
+    --color-danger-hover: #fca5a0;
+    --color-on-danger: #2a0b08;
+    --color-star: #fbbf24;
+    --color-star-empty: #7d766f;
     --color-focus: #60a5fa;
     --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px rgb(0 0 0 / 30%);
   }
@@ -47,30 +94,58 @@
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
   color: var(--color-text);
   background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 650;
   line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-3xl));
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+}
+
+h3 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0;
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-primary);
+  text-underline-offset: 0.15em;
+}
+
+h1 a {
+  text-decoration-thickness: 0.05em;
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-primary-hover);
 }
 
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+/* ---------- Form controls (one look everywhere) ---------- */
 
 button,
 input,
@@ -80,71 +155,223 @@ textarea {
   color: inherit;
 }
 
-button {
-  padding: 6px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius);
   background: var(--color-surface);
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid="true"]:not(fieldset) {
+  border-color: var(--color-danger);
+}
+
+input[type="checkbox"]:not(.visually-hidden),
+input[type="radio"]:not(.visually-hidden) {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+/* A label stacked over its control. */
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+/* Typed text stays regular weight; only the label text is bold. */
+.field input,
+.field select,
+.field textarea {
+  font-weight: 400;
+}
+
+.field-hint {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+}
+
+/* A checkbox or radio with its label on one line. */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2rem;
   cursor: pointer;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
+/* ---------- Buttons ----------
+ * .btn            primary / approve (Search, Save, Post, Sign up)
+ * .btn-secondary  cancel / back / neutral (Cancel, Log in, Clear filters)
+ * .btn-danger     destructive only (Delete)
+ * In a button row the primary or destructive action comes first, then Cancel.
+ */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .btn {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius);
-  background: var(--color-accent);
-  color: var(--color-accent-text);
-  text-decoration: none;
-  cursor: pointer;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
-.btn:hover {
-  background: var(--color-accent-hover);
-  color: var(--color-accent-text);
+.btn:not(:disabled):hover {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+  color: var(--color-on-primary);
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--color-accent);
+  border-color: var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
-.btn-secondary:hover {
-  background: var(--color-bg);
-  color: var(--color-accent-hover);
+.btn-secondary:not(:disabled):hover,
+button:not(.btn, .btn-danger, :disabled):hover {
+  border-color: var(--color-text);
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
 }
 
 .btn-danger {
   border-color: var(--color-danger);
-  background: transparent;
-  color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-on-danger);
 }
 
-.btn-danger:hover {
-  background: var(--color-danger);
-  color: var(--color-surface);
+.btn-danger:not(:disabled):hover {
+  border-color: var(--color-danger-hover);
+  background: var(--color-danger-hover);
+  color: var(--color-on-danger);
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- Shared building blocks ---------- */
+
+.card {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+/* Small uppercase label above a heading, e.g. "Review of". */
+.eyebrow {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-brand);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* One-line page intro under an h1. */
+.page-intro {
+  max-width: 40rem;
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--font-size-md);
+}
+
+.back-link {
+  justify-self: start;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
 }
 
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
+  border: 0;
 }
 
-/* Shared status messages used across pages. */
+/* ---------- Status messages ---------- */
+
 .error {
   color: var(--color-danger);
-  margin: 0;
+}
+
+/* Boxed error for a whole page or form. */
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-danger);
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-danger);
 }
 
 .loading {
   color: var(--color-muted);
+}
+
+/* "No results" and similar. */
+.empty-state {
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--color-input-border);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

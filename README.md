@@ -2,7 +2,7 @@
 
 Recipes for dorm-kitchen cooking: a microwave, a hot plate, a mini-fridge, or nothing at all.
 
-![Dorm Gourmet screenshot](docs/mockups/home.png)
+![Dorm Gourmet home page](docs/screenshots/home.png)
 
 ## Authors
 
@@ -43,7 +43,7 @@ Anyone can browse and search. Registered users can post recipes and reviews and 
 
 ## Tech Stack
 
-- **Frontend:** React 19 (Hooks), React Router 7, PropTypes, Fetch API, CSS, Vite
+- **Frontend:** React 19 (Hooks), React Router 7, PropTypes, Fetch API, CSS, Vite, self-hosted Fraunces + DM Sans fonts (`@fontsource-variable`)
 - **Backend:** Node.js, Express 5, Passport (local strategy), express-session with a MongoDB session store (`connect-mongo`), bcryptjs
 - **Database:** MongoDB with the native Node.js driver (no Mongoose)
 - **Tooling:** ESLint, Prettier, nodemon
@@ -134,6 +134,14 @@ Each half has its own ESLint flat config (`eslint.config.js`) and Prettier. Run 
 npm run lint      # ESLint (frontend includes React + Hooks rules)
 npm run format    # Prettier, rewrites files in place
 ```
+
+## Design and Accessibility
+
+- **Palette:** parchment background, paprika brand color, basil green for every approve/primary action, a neutral outline for every cancel/secondary action, and red only for delete. See [Visual Design](docs/DESIGN.md#11-visual-design).
+- **Typography:** Fraunces (serif) for headings and DM Sans for text, on a 1.25 type scale.
+- **Keyboard:** everything works without a mouse. A skip link comes first, focus moves to the new page after navigation, Escape closes the mobile menu, and arrow keys change the star rating.
+- **axe:** axe-core (WCAG 2.2 AA + best practices) reports 0 violations on every page, in light and dark mode, at desktop and mobile widths.
+- **Usability study:** plan and results in [docs/USABILITY_STUDY.md](docs/USABILITY_STUDY.md).
 
 ## License
 

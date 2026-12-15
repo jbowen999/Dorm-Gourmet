@@ -5,6 +5,7 @@ import { useAuth } from "../AuthContext.jsx";
 import EquipmentBadge from "../components/EquipmentBadge.jsx";
 import RecipeReviews from "../components/RecipeReviews.jsx";
 import { formatDate } from "../utils/format.js";
+import { useDocumentTitle } from "../utils/useDocumentTitle.js";
 import "./RecipeDetail.css";
 
 function formatCost(cost) {
@@ -26,6 +27,16 @@ export default function RecipeDetail() {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
   const cancelDeleteRef = useRef(null);
+
+  useDocumentTitle(
+    loading
+      ? "Loading recipe"
+      : recipe
+        ? recipe.title
+        : error === "not-found"
+          ? "Recipe not found"
+          : "Couldn't load recipe",
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -81,7 +92,7 @@ export default function RecipeDetail() {
 
   if (error) {
     return (
-      <p className="recipe-detail-error" role="alert">
+      <p className="alert" role="alert">
         {error}
       </p>
     );
@@ -91,15 +102,15 @@ export default function RecipeDetail() {
 
   return (
     <article className="recipe-detail">
-      <Link to="/recipes" className="recipe-detail-back">
-        ‹ Back to recipes
+      <Link to="/recipes" className="back-link">
+        <span aria-hidden="true">‹</span> Back to recipes
       </Link>
 
       <header className="recipe-detail-header">
-        <h1 className="recipe-detail-title">{recipe.title}</h1>
+        <h1>{recipe.title}</h1>
 
         {isOwner && !confirmingDelete && (
-          <div className="recipe-detail-actions">
+          <div className="button-row">
             <Link to={`/recipes/${id}/edit`} className="btn btn-secondary">
               Edit
             </Link>
@@ -128,7 +139,7 @@ export default function RecipeDetail() {
               {deleteError}
             </p>
           )}
-          <div className="recipe-detail-actions">
+          <div className="button-row">
             <button
               type="button"
               className="btn btn-danger"
@@ -153,7 +164,7 @@ export default function RecipeDetail() {
         </div>
       )}
 
-      <dl className="recipe-detail-meta">
+      <dl className="recipe-detail-meta card">
         <div>
           <dt>Equipment</dt>
           <dd>
@@ -182,10 +193,11 @@ export default function RecipeDetail() {
         </div>
       </dl>
 
-      <section aria-labelledby="ingredients-title">
-        <h2 id="ingredients-title" className="recipe-detail-section-title">
-          Ingredients
-        </h2>
+      <section
+        className="recipe-detail-section"
+        aria-labelledby="ingredients-title"
+      >
+        <h2 id="ingredients-title">Ingredients</h2>
         <ul className="recipe-detail-ingredients">
           {recipe.ingredients.map((item, index) => (
             <li key={index}>{item}</li>
@@ -193,10 +205,8 @@ export default function RecipeDetail() {
         </ul>
       </section>
 
-      <section aria-labelledby="steps-title">
-        <h2 id="steps-title" className="recipe-detail-section-title">
-          Steps
-        </h2>
+      <section className="recipe-detail-section" aria-labelledby="steps-title">
+        <h2 id="steps-title">Steps</h2>
         <ol className="recipe-detail-steps">
           {recipe.steps.map((step, index) => (
             <li key={index}>{step}</li>

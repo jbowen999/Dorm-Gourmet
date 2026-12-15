@@ -279,7 +279,7 @@ Original wireframe:
 │  │ Combine pasta and water in a large mug.                        │  │
 │  └────────────────────────────────────────────────────────────────┘  │
 │                                                                      │
-│                                         [ Cancel ]  [ Save recipe ]  │
+│  [ Save recipe ]  [ Cancel ]                                         │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -303,7 +303,7 @@ Original wireframe:
 │  │ Works great if you stir halfway…                               │  │
 │  └────────────────────────────────────────────────────────────────┘  │
 │                                                                      │
-│                                         [ Cancel ]  [ Save review ]  │
+│  [ Save review ]  [ Cancel ]                                         │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -474,6 +474,8 @@ The recipe and review list pages keep their filters, sort, and page in the URL, 
 - Real `<button>`, `<a>`/`<Link>`, `<form>`, `<label>`, `<input>`, `<select>`, and `<fieldset>` elements. No clickable `div`s or `span`s.
 - Star ratings in forms are a radio group in a `<fieldset>` with a `<legend>`.
 - Visible focus states, a skip-to-content link, and color contrast that meets WCAG AA.
+- After client-side navigation, focus moves to `<main>` and the tab title changes (`useDocumentTitle`), so screen readers announce the new page.
+- Filter panels are `<section>`s with headings, not `<aside>`s, because a complementary landmark must not sit inside `<main>`.
 
 ---
 
@@ -496,8 +498,52 @@ The recipe and review list pages keep their filters, sort, and page in the URL, 
 
 ## 10. Tech Stack and Approved Libraries
 
-- **Frontend:** React 19 (Hooks), React Router 7 (`react-router-dom`), `prop-types`, Fetch API, CSS, built with Vite
+- **Frontend:** React 19 (Hooks), React Router 7 (`react-router-dom`), `prop-types`, Fetch API, CSS, built with Vite; `@fontsource-variable/fraunces` and `@fontsource-variable/dm-sans` (self-hosted font files, no runtime code)
 - **Backend:** Node.js, Express 5, `passport`, `passport-local`, `express-session`, `connect-mongo`, `bcryptjs`, `dotenv`, `mongodb` (native driver)
 - **Tooling:** ESLint, Prettier, nodemon
 - **Not used:** axios, Mongoose, `cors`
 - **Deployment:** Render web service (Express serves the API and the built frontend), MongoDB Atlas
+
+---
+
+## 11. Visual Design
+
+All tokens live in `frontend/src/index.css`. Component CSS uses only these tokens, so colors, type and spacing stay consistent.
+
+### Color
+
+A kitchen palette with a fixed meaning for each color:
+
+| Token             | Light     | Dark      | Used for                                                        |
+| ----------------- | --------- | --------- | --------------------------------------------------------------- |
+| `--color-bg`      | `#faf6ef` | `#17191d` | Page background (parchment)                                     |
+| `--color-text`    | `#24201c` | `#ece8e3` | Body text (espresso)                                            |
+| `--color-brand`   | `#b4441c` | `#fb923c` | Paprika: logo, eyebrows, step numbers. Decoration only          |
+| `--color-primary` | `#2f6f4e` | `#74d19c` | Basil: **approve / primary** buttons, links, the current page    |
+| `--color-danger`  | `#b42318` | `#f97066` | Tomato: **destructive** actions (Delete) and errors only        |
+| `--color-star`    | `#a86400` | `#fbbf24` | Honey: star ratings                                             |
+| `--color-focus`   | `#1f5fbf` | `#60a5fa` | Focus ring, kept distinct from every other color                |
+
+**Button rules, used on every page:**
+
+- `.btn` (filled basil) is the approve action: Search, Post, Save changes, Sign up, and the submit button on the log-in and sign-up forms.
+- `.btn-secondary` (neutral outline) is cancel, back, or a lesser action: Cancel, Clear filters, Edit, Log out, and the "Log in" link in the nav bar.
+- `.btn-danger` (filled tomato) is only for Delete and "Yes, delete".
+- In a button row the primary (or destructive) action comes first and Cancel second.
+- The owner actions on a detail page are the exception: Edit, then Delete. The destructive action sits last, away from the common one, and only acts after its own confirmation row (Yes, delete / Cancel).
+
+Text colors meet WCAG AA (4.5:1) in both themes; form control borders and empty stars meet 3:1.
+
+### Typography
+
+- **Fraunces** (variable serif) for `h1`–`h3` and the logo: warm and cookbook-like, giving headings a clear contrast with body text.
+- **DM Sans** (variable sans) for body text and UI: highly legible at small sizes.
+- Both fonts are self-hosted through `@fontsource-variable`, so there are no third-party requests.
+- The type scale is 1.25 (major third): 0.875 / 1 / 1.125 / 1.25 / 1.563 / 1.953 / 2.441 rem.
+
+### Layout and spacing
+
+- One spacing scale (`--space-1` … `--space-7` = 0.25, 0.5, 0.75, 1, 1.5, 2, 3 rem), one corner radius, and one control height (2.75 rem, a comfortable touch target).
+- Hierarchy reads from the top left: page title, a one-line instruction, then the primary control (search or filters) and the results.
+- List pages use a 16 rem filter column beside the results and collapse to one column below 760 px. Reading pages (details, forms) are capped at 46 rem.
+

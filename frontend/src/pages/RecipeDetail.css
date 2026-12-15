@@ -1,12 +1,7 @@
 .recipe-detail {
   display: grid;
-  gap: 1.25rem;
-  max-width: 46rem;
-}
-
-.recipe-detail-back {
-  justify-self: start;
-  text-decoration: none;
+  gap: var(--space-5);
+  max-width: var(--reading-width);
 }
 
 .recipe-detail-header {
@@ -14,82 +9,60 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-}
-
-.recipe-detail-title {
-  margin: 0;
-  font-size: clamp(1.4rem, 3.5vw, 2rem);
-}
-
-.recipe-detail-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-4);
 }
 
 .recipe-detail-confirm {
   display: grid;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-danger);
+  border-left-width: 4px;
   border-radius: var(--radius);
   background: var(--color-surface);
 }
 
-.recipe-detail-confirm p {
-  margin: 0;
+.recipe-detail-confirm > p:first-child {
   font-weight: 600;
 }
 
 .recipe-detail-meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 1rem;
+  gap: var(--space-4);
   margin: 0;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  box-shadow: var(--shadow);
 }
 
 .recipe-detail-meta dt {
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
 }
 
 .recipe-detail-meta dd {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.25rem 0 0;
-  /* Long unbroken usernames would otherwise spill out of the card. */
+  gap: var(--space-1);
   min-width: 0;
+  margin: var(--space-1) 0 0;
+  /* Long unbroken usernames would otherwise spill out of the card. */
   overflow-wrap: anywhere;
 }
 
-.recipe-detail-section-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
+.recipe-detail-section {
+  display: grid;
+  gap: var(--space-3);
 }
 
 .recipe-detail-ingredients,
 .recipe-detail-steps {
   display: grid;
-  gap: 0.4rem;
+  gap: var(--space-2);
   margin: 0;
-  padding-left: 1.5rem;
+  padding-left: var(--space-5);
 }
 
 .recipe-detail-steps li::marker {
-  color: var(--color-accent);
+  color: var(--color-brand);
   font-weight: 700;
-}
-
-.recipe-detail-error {
-  padding: 2rem 1rem;
-  border: 1px solid var(--color-danger);
-  border-radius: var(--radius);
-  color: var(--color-danger);
-  text-align: center;
 }

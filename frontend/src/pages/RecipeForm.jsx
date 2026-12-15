@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api.js";
 import { useAuth } from "../AuthContext.jsx";
 import { EQUIPMENT } from "../constants/equipment.js";
+import { useDocumentTitle } from "../utils/useDocumentTitle.js";
 import "./RecipeForm.css";
 
 const EMPTY_VALUES = {
@@ -64,6 +65,22 @@ export default function RecipeForm() {
   // The last finished load, keyed by id so a new id reads as loading.
   const [result, setResult] = useState({ id: null, recipe: null, error: null });
   const loading = isEdit && result.id !== id;
+  const isOwner =
+    Boolean(user && result.recipe) &&
+    String(user.id) === String(result.recipe.ownerId);
+  useDocumentTitle(
+    !isEdit
+      ? "Post a recipe"
+      : loading
+        ? "Loading recipe"
+        : result.error === "not-found"
+          ? "Recipe not found"
+          : result.error
+            ? "Couldn't load recipe"
+            : isOwner
+              ? "Edit recipe"
+              : "Can't edit this recipe",
+  );
 
   useEffect(() => {
     if (!isEdit) return;
@@ -106,17 +123,17 @@ export default function RecipeForm() {
 
   if (result.error) {
     return (
-      <p className="recipe-form-blocked" role="alert">
+      <p className="alert" role="alert">
         {result.error}
       </p>
     );
   }
 
-  if (!user || String(user.id) !== String(result.recipe.ownerId)) {
+  if (!isOwner) {
     return (
       <section className="recipe-form-page">
-        <h1>Edit recipe</h1>
-        <p className="recipe-form-blocked" role="alert">
+        <h1>Can&apos;t edit this recipe</h1>
+        <p className="alert" role="alert">
           You can only edit recipes you posted.{" "}
           <Link to={`/recipes/${id}`}>Back to the recipe</Link>.
         </p>
@@ -170,12 +187,20 @@ function RecipeEditor({ recipeId, initialValues }) {
 
   return (
     <section className="recipe-form-page">
-      <h1>{isEdit ? "Edit recipe" : "Post a recipe"}</h1>
+      <header>
+        <h1>{isEdit ? "Edit recipe" : "Post a recipe"}</h1>
+        {!isEdit && (
+          <p className="page-intro">
+            Share something you made with dorm equipment. Put each ingredient
+            and each step on its own line.
+          </p>
+        )}
+      </header>
 
       {/* noValidate: the API's messages are the single source of truth. */}
-      <form className="recipe-form" onSubmit={handleSubmit} noValidate>
+      <form className="recipe-form card" onSubmit={handleSubmit} noValidate>
         {error && (
-          <div className="recipe-form-errors" role="alert">
+          <div className="alert recipe-form-errors" role="alert">
             <p>{error.message}</p>
             {error.details.length > 0 && (
               <ul>
@@ -187,7 +212,7 @@ function RecipeEditor({ recipeId, initialValues }) {
           </div>
         )}
 
-        <label className="recipe-form-field">
+        <label className="field">
           Title
           <input
             name="title"
@@ -198,7 +223,7 @@ function RecipeEditor({ recipeId, initialValues }) {
         </label>
 
         <div className="recipe-form-row">
-          <label className="recipe-form-field">
+          <label className="field">
             Equipment
             <select
               name="equipment"
@@ -212,7 +237,7 @@ function RecipeEditor({ recipeId, initialValues }) {
               ))}
             </select>
           </label>
-          <label className="recipe-form-field">
+          <label className="field">
             Prep time (minutes)
             <input
               name="prepTime"
@@ -225,9 +250,9 @@ function RecipeEditor({ recipeId, initialValues }) {
               aria-required="true"
             />
           </label>
-          <label className="recipe-form-field">
+          <label className="field">
             <span>
-              Cost ($) <span className="recipe-form-optional">optional</span>
+              Cost ($) <span className="field-hint">(optional)</span>
             </span>
             <input
               name="cost"
@@ -241,9 +266,9 @@ function RecipeEditor({ recipeId, initialValues }) {
           </label>
         </div>
 
-        <label className="recipe-form-field">
+        <label className="field">
           <span>
-            Ingredients <span className="recipe-form-hint">one per line</span>
+            Ingredients <span className="field-hint">(one per line)</span>
           </span>
           <textarea
             name="ingredients"
@@ -254,9 +279,9 @@ function RecipeEditor({ recipeId, initialValues }) {
           />
         </label>
 
-        <label className="recipe-form-field">
+        <label className="field">
           <span>
-            Steps <span className="recipe-form-hint">one per line</span>
+            Steps <span className="field-hint">(one per line)</span>
           </span>
           <textarea
             name="steps"
@@ -267,7 +292,7 @@ function RecipeEditor({ recipeId, initialValues }) {
           />
         </label>
 
-        <div className="recipe-form-actions">
+        <div className="button-row">
           <button type="submit" className="btn" disabled={submitting}>
             {submitting ? "Saving…" : isEdit ? "Save changes" : "Post recipe"}
           </button>

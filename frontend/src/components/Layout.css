@@ -6,16 +6,18 @@
 
 .layout-skip-link {
   position: absolute;
-  left: 1rem;
-  top: -3rem;
-  padding: 0.5rem 1rem;
-  background: var(--color-surface);
-  border-radius: var(--radius);
+  top: -4rem;
+  left: var(--space-4);
   z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  font-weight: 600;
 }
 
 .layout-skip-link:focus {
-  top: 0.5rem;
+  top: var(--space-2);
 }
 
 .layout-main {
@@ -23,17 +25,18 @@
   width: 100%;
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  padding: var(--space-6) var(--space-4) var(--space-7);
 }
 
+/* main only receives focus programmatically (skip link, page changes). */
 .layout-main:focus {
   outline: none;
 }
 
 .layout-footer {
+  padding: var(--space-5) var(--space-4);
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   text-align: center;
-  padding: 1rem;
 }

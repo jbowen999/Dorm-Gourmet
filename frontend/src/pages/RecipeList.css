@@ -1,53 +1,27 @@
-.recipe-list-title {
-  margin: 0 0 1.25rem;
+.recipe-list-header {
+  margin-bottom: var(--space-5);
 }
 
 .recipe-list-body {
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: var(--space-5);
   align-items: start;
 }
 
 .recipe-filters {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-4);
   align-content: start;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  box-shadow: var(--shadow);
 }
 
 .recipe-filters-title {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.recipe-filters-field {
-  display: grid;
-  gap: 0.25rem;
-  font-weight: 600;
-}
-
-.recipe-filters-field input,
-.recipe-filters-field select {
-  min-width: 0;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  font-weight: 400;
-}
-
-.recipe-filters button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+  font-size: var(--font-size-lg);
 }
 
 .recipe-list-results {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .recipe-list-toolbar {
@@ -55,19 +29,23 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: var(--space-2) var(--space-4);
 }
 
 .recipe-list-count {
-  margin: 0;
   color: var(--color-muted);
+  font-weight: 600;
+}
+
+.recipe-list-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
 }
 
 .recipe-list-sort select {
-  padding: 0.35rem 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
+  width: auto;
 }
 
 .recipe-list-loading {
@@ -75,61 +53,54 @@
   transition: opacity 0.15s;
 }
 
-.recipe-list-status,
-.recipe-list-error {
-  padding: 2rem 1rem;
+.recipe-list-status {
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-muted);
   text-align: center;
-}
-
-.recipe-list-error {
-  border: 1px solid var(--color-danger);
-  border-radius: var(--radius);
-  color: var(--color-danger);
 }
 
 .recipe-cards {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The whole card is one link. */
 .recipe-card {
   display: grid;
-  gap: 0.35rem;
-  padding: 1rem 1.25rem;
+  gap: var(--space-2);
   border: 1px solid transparent;
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  box-shadow: var(--shadow);
   color: var(--color-text);
   text-decoration: none;
 }
 
 .recipe-card:hover {
-  border-color: var(--color-accent);
+  border-color: var(--color-primary);
   color: var(--color-text);
 }
 
+/* Titles that are links are always link-colored. */
 .recipe-card-title {
-  margin: 0;
-  font-size: 1.05rem;
+  color: var(--color-primary);
+}
+
+.recipe-card:hover .recipe-card-title {
+  text-decoration: underline;
 }
 
 .recipe-card-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
-  font-size: 0.9rem;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
 }
 
 .recipe-card-author {
-  margin: 0;
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
 }
 
 @media (max-width: 760px) {
