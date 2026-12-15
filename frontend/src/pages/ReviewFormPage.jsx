@@ -142,7 +142,7 @@ export default function ReviewFormPage() {
         <h1>
           <span className="eyebrow">
             {isEdit ? "Edit your review of" : "Write a review of"}
-          </span>
+          </span>{" "}
           <Link to={`/recipes/${recipe.id}`}>{recipe.title}</Link>
         </h1>
         <p className="page-intro">

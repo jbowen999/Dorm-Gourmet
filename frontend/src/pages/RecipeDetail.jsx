@@ -29,7 +29,13 @@ export default function RecipeDetail() {
   const cancelDeleteRef = useRef(null);
 
   useDocumentTitle(
-    loading ? "Loading recipe" : (recipe?.title ?? "Recipe not found"),
+    loading
+      ? "Loading recipe"
+      : recipe
+        ? recipe.title
+        : error === "not-found"
+          ? "Recipe not found"
+          : "Couldn't load recipe",
   );
 
   useEffect(() => {

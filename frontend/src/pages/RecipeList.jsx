@@ -244,8 +244,10 @@ export default function RecipeList() {
                 <p className="recipe-list-status">Loading recipes…</p>
               ) : data.recipes.length === 0 ? (
                 <p className="empty-state">
-                  No recipes match your filters. Try a higher time or cost
-                  limit, or clear the filters.
+                  No recipes match your filters.{" "}
+                  {maxPrepTime || maxCost
+                    ? "Try a higher time or cost limit, or clear the filters."
+                    : "Try a different search, or clear the filters."}
                 </p>
               ) : (
                 <ul className="recipe-cards">

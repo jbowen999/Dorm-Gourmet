@@ -10,6 +10,7 @@ export default function Register() {
     <AuthForm
       title="Create an account"
       intro="Pick a username and password. Anyone can browse; an account lets you share what you cook."
+      mode="register"
       submitLabel="Create account"
       onSubmit={register}
     >

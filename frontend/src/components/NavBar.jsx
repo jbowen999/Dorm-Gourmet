@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
 import "./NavBar.css";
@@ -18,18 +18,16 @@ export default function NavBar() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  // Escape closes the mobile menu and returns focus to the toggle button.
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        toggleRef.current?.focus();
-      }
-    }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [menuOpen]);
+  // Escape inside the nav closes the open mobile menu and returns focus to
+  // the toggle. Scoped to the nav so Escape elsewhere (e.g. clearing a search
+  // box) is left alone, and ignored on wide screens where the toggle is hidden.
+  function handleKeyDown(event) {
+    const toggle = toggleRef.current;
+    const toggleVisible = toggle && toggle.offsetParent !== null;
+    if (event.key !== "Escape" || !menuOpen || !toggleVisible) return;
+    setMenuOpen(false);
+    toggle.focus();
+  }
 
   async function handleLogout() {
     closeMenu();
@@ -40,7 +38,7 @@ export default function NavBar() {
 
   return (
     <header className="navbar">
-      <nav className="navbar-inner" aria-label="Main">
+      <nav className="navbar-inner" aria-label="Main" onKeyDown={handleKeyDown}>
         <Link to="/" className="navbar-brand" onClick={closeMenu}>
           <span aria-hidden="true">🍳</span>
           Dorm Gourmet

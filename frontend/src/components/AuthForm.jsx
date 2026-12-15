@@ -13,6 +13,7 @@ const MIN_PASSWORD_LENGTH = 8;
 export default function AuthForm({
   title,
   intro,
+  mode,
   submitLabel,
   onSubmit,
   children,
@@ -22,7 +23,7 @@ export default function AuthForm({
   // Set by RequireAuth when it redirected here from a protected page.
   const from = location.state?.from;
   const redirectTo = from ? from.pathname + from.search : "/";
-  const isRegister = submitLabel === "Create account";
+  const isRegister = mode === "register";
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
@@ -95,6 +96,7 @@ export default function AuthForm({
 AuthForm.propTypes = {
   title: PropTypes.string.isRequired,
   intro: PropTypes.string.isRequired,
+  mode: PropTypes.oneOf(["login", "register"]).isRequired,
   submitLabel: PropTypes.string.isRequired,
   onSubmit: PropTypes.func.isRequired,
   children: PropTypes.node.isRequired,

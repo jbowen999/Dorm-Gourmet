@@ -29,7 +29,9 @@ export default function ReviewDetailPage() {
       ? "Loading review"
       : review
         ? `Review of ${review.recipeTitle}`
-        : "Review not found",
+        : error === "not-found"
+          ? "Review not found"
+          : "Couldn't load review",
   );
 
   useEffect(() => {
@@ -104,7 +106,7 @@ export default function ReviewDetailPage() {
       <header className="review-detail-header">
         <div>
           <h1>
-            <span className="eyebrow">Review of</span>
+            <span className="eyebrow">Review of</span>{" "}
             {review.recipeExists ? (
               <Link to={`/recipes/${review.recipeId}`}>
                 {review.recipeTitle}

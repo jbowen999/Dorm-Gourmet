@@ -10,6 +10,7 @@ export default function Login() {
     <AuthForm
       title="Log in"
       intro="Log in to post recipes and reviews, and to edit your own."
+      mode="login"
       submitLabel="Log in"
       onSubmit={login}
     >
