@@ -175,8 +175,8 @@ textarea {
   border-color: var(--color-danger);
 }
 
-input[type="checkbox"],
-input[type="radio"] {
+input[type="checkbox"]:not(.visually-hidden),
+input[type="radio"]:not(.visually-hidden) {
   width: 1.15rem;
   height: 1.15rem;
   margin: 0;
@@ -188,6 +188,13 @@ input[type="radio"] {
   display: grid;
   gap: var(--space-1);
   font-weight: 600;
+}
+
+/* Typed text stays regular weight; only the label text is bold. */
+.field input,
+.field select,
+.field textarea {
+  font-weight: 400;
 }
 
 .field-hint {
@@ -236,7 +243,7 @@ button,
   color: var(--color-on-primary);
 }
 
-.btn:hover {
+.btn:not(:disabled):hover {
   border-color: var(--color-primary-hover);
   background: var(--color-primary-hover);
   color: var(--color-on-primary);
@@ -248,8 +255,8 @@ button,
   color: var(--color-text);
 }
 
-.btn-secondary:hover,
-button:not(.btn, .btn-danger):hover {
+.btn-secondary:not(:disabled):hover,
+button:not(.btn, .btn-danger, :disabled):hover {
   border-color: var(--color-text);
   background: var(--color-bg-subtle);
   color: var(--color-text);
@@ -261,7 +268,7 @@ button:not(.btn, .btn-danger):hover {
   color: var(--color-on-danger);
 }
 
-.btn-danger:hover {
+.btn-danger:not(:disabled):hover {
   border-color: var(--color-danger-hover);
   background: var(--color-danger-hover);
   color: var(--color-on-danger);
@@ -326,6 +333,7 @@ button:disabled,
   padding: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }

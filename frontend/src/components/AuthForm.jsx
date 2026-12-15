@@ -65,9 +65,10 @@ export default function AuthForm({
             required
           />
         </label>
-        <label className="field">
-          Password
+        <div className="field">
+          <label htmlFor="auth-password">Password</label>
           <input
+            id="auth-password"
             name="password"
             type="password"
             value={password}
@@ -82,7 +83,7 @@ export default function AuthForm({
               At least {MIN_PASSWORD_LENGTH} characters.
             </span>
           )}
-        </label>
+        </div>
         <button type="submit" className="btn" disabled={submitting}>
           {submitting ? "Please wait…" : submitLabel}
         </button>

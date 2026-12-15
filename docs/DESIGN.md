@@ -530,6 +530,7 @@ A kitchen palette with a fixed meaning for each color:
 - `.btn-secondary` (neutral outline) is cancel, back, or a lesser action: Cancel, Clear filters, Edit, Log out, and the "Log in" link in the nav bar.
 - `.btn-danger` (filled tomato) is only for Delete and "Yes, delete".
 - In a button row the primary (or destructive) action comes first and Cancel second.
+- The owner actions on a detail page are the exception: Edit, then Delete. The destructive action sits last, away from the common one, and only acts after its own confirmation row (Yes, delete / Cancel).
 
 Text colors meet WCAG AA (4.5:1) in both themes; form control borders and empty stars meet 3:1.
 

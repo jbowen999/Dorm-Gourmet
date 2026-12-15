@@ -1,9 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
 import AuthForm from "../components/AuthForm.jsx";
 import { useDocumentTitle } from "../utils/useDocumentTitle.js";
 
 export default function Register() {
+  // Keep where RequireAuth was sending the user when switching forms.
+  const location = useLocation();
   const { register } = useAuth();
   useDocumentTitle("Sign up");
   return (
@@ -14,7 +16,10 @@ export default function Register() {
       submitLabel="Create account"
       onSubmit={register}
     >
-      Already have an account? <Link to="/login">Log in</Link>
+      Already have an account?{" "}
+      <Link to="/login" state={location.state}>
+        Log in
+      </Link>
     </AuthForm>
   );
 }

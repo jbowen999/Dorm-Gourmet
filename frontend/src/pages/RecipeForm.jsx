@@ -65,7 +65,22 @@ export default function RecipeForm() {
   // The last finished load, keyed by id so a new id reads as loading.
   const [result, setResult] = useState({ id: null, recipe: null, error: null });
   const loading = isEdit && result.id !== id;
-  useDocumentTitle(isEdit ? "Edit recipe" : "Post a recipe");
+  const isOwner =
+    Boolean(user && result.recipe) &&
+    String(user.id) === String(result.recipe.ownerId);
+  useDocumentTitle(
+    !isEdit
+      ? "Post a recipe"
+      : loading
+        ? "Loading recipe"
+        : result.error === "not-found"
+          ? "Recipe not found"
+          : result.error
+            ? "Couldn't load recipe"
+            : isOwner
+              ? "Edit recipe"
+              : "Can't edit this recipe",
+  );
 
   useEffect(() => {
     if (!isEdit) return;
@@ -114,10 +129,10 @@ export default function RecipeForm() {
     );
   }
 
-  if (!user || String(user.id) !== String(result.recipe.ownerId)) {
+  if (!isOwner) {
     return (
       <section className="recipe-form-page">
-        <h1>Edit recipe</h1>
+        <h1>Can&apos;t edit this recipe</h1>
         <p className="alert" role="alert">
           You can only edit recipes you posted.{" "}
           <Link to={`/recipes/${id}`}>Back to the recipe</Link>.

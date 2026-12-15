@@ -81,8 +81,12 @@
   color: var(--color-text);
 }
 
-.recipe-card:hover .recipe-card-title {
+/* Titles that are links are always link-colored. */
+.recipe-card-title {
   color: var(--color-primary);
+}
+
+.recipe-card:hover .recipe-card-title {
   text-decoration: underline;
 }
 

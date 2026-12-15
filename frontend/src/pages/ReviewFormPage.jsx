@@ -38,7 +38,25 @@ export default function ReviewFormPage() {
   const loading = loadPath !== null && result.path !== loadPath;
   const data = loading ? null : result.data;
   const error = loading ? null : result.error;
-  useDocumentTitle(isEdit ? "Edit review" : "Write a review");
+  const notOwner =
+    isEdit && Boolean(data) && String(data.authorId) !== String(user.id);
+  useDocumentTitle(
+    !isEdit && !recipeId
+      ? "Which recipe?"
+      : loading
+        ? "Loading"
+        : error === "not-found"
+          ? isEdit
+            ? "Review not found"
+            : "Recipe not found"
+          : error
+            ? "Couldn't load page"
+            : notOwner
+              ? "Not your review"
+              : isEdit
+                ? "Edit review"
+                : "Write a review",
+  );
 
   useEffect(() => {
     if (!loadPath) return undefined;
@@ -89,7 +107,7 @@ export default function ReviewFormPage() {
     );
   }
 
-  if (isEdit && String(data.authorId) !== String(user.id)) {
+  if (notOwner) {
     return (
       <Message title="Not your review">
         You can only edit reviews you wrote.{" "}

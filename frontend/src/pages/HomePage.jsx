@@ -126,7 +126,7 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <StarRating rating={review.rating} />
-                <p className="home-recent-comment">“{review.comment}”</p>
+                <p>“{review.comment}”</p>
                 <div className="home-recent-meta">
                   {review.equipmentUsed.map((e) => (
                     <EquipmentBadge key={e} value={e} />
