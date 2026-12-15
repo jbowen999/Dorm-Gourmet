@@ -3,7 +3,7 @@ import { ObjectId } from "mongodb";
 import { EQUIPMENT, getRecipe } from "../db/recipes.js";
 import {
   REVIEW_SORTS,
-  createReview, 
+  createReview,
   deleteReview,
   getReviewById,
   listReviews,
@@ -18,6 +18,14 @@ const MAX_COMMENT_LENGTH = 2000;
 function toPositiveInt(value, fallback) {
   const n = Number.parseInt(value, 10);
   return Number.isInteger(n) && n > 0 ? n : fallback;
+}
+
+// Same as routes/recipes.js: the default when absent, NaN when not a
+// positive integer, so "2abc" is rejected instead of read as 2.
+function parsePositiveInt(value, defaultValue) {
+  if (value === undefined || value === "") return defaultValue;
+  const number = Number(value);
+  return Number.isInteger(number) && number > 0 ? number : NaN;
 }
 
 /** Parses "microwave,hot-plate" into a list of known equipment values. */
@@ -65,14 +73,22 @@ router.get("/", async (req, res) => {
     return res.status(400).json({ error: "Invalid recipeId" });
   }
 
+  const pageNumber = parsePositiveInt(page, 1);
+  const pageLimit = parsePositiveInt(limit, undefined);
+  if (Number.isNaN(pageNumber) || Number.isNaN(pageLimit)) {
+    return res
+      .status(400)
+      .json({ error: "page and limit must be positive integers" });
+  }
+
   const rating = toPositiveInt(minRating, undefined);
   const result = await listReviews({
     recipeId,
     q: typeof q === "string" ? q.trim() : undefined,
     equipment: parseEquipmentList(equipment),
     minRating: rating && rating <= 5 ? rating : undefined,
-    page: toPositiveInt(page, 1),
-    limit: toPositiveInt(limit, undefined),
+    page: pageNumber,
+    limit: pageLimit,
     sort: Object.hasOwn(REVIEW_SORTS, sort) ? sort : "newest",
   });
   res.json(result);
