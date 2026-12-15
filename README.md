@@ -143,6 +143,16 @@ npm run format    # Prettier, rewrites files in place
 - **axe:** axe-core (WCAG 2.2 AA + best practices) reports 0 violations on every page, in light and dark mode, at desktop and mobile widths.
 - **Usability study:** plan and results in [docs/USABILITY_STUDY.md](docs/USABILITY_STUDY.md).
 
+To re-run the axe check (it tests https://dorm-gourmet.onrender.com unless you set `A11Y_BASE_URL`):
+
+```bash
+cd frontend
+npx playwright install chromium   # once
+npm run a11y                      # exits 1 if any page has a violation
+```
+
+It covers every route in light/dark mode at 1280px and 390px. Logged-in pages are included when `A11Y_USERNAME` and `A11Y_PASSWORD` are set to an existing account. See the comment at the top of [`frontend/scripts/axe.mjs`](frontend/scripts/axe.mjs) for details.
+
 ## License
 
 [MIT](LICENSE)

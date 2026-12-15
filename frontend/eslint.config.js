@@ -30,4 +30,10 @@ export default defineConfig([
     files: ["vite.config.js", "eslint.config.js"],
     languageOptions: { globals: globals.node },
   },
+  {
+    // Node scripts (e.g. the axe accessibility check).
+    files: ["scripts/**/*.mjs"],
+    extends: [js.configs.recommended],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
 ]);
