@@ -23,6 +23,8 @@ export default function ReviewDetailPage() {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
   const cancelDeleteRef = useRef(null);
+  const deleteButtonRef = useRef(null);
+  const wasConfirmingDelete = useRef(false);
 
   useDocumentTitle(
     loading
@@ -53,9 +55,12 @@ export default function ReviewDetailPage() {
   }, [id]);
 
   // Move focus to "Cancel" when the confirmation appears, so keyboard and
-  // screen reader users land on the safe choice.
+  // screen reader users land on the safe choice. When it's cancelled, put
+  // focus back on "Delete" instead of letting it fall to <body>.
   useEffect(() => {
     if (confirmingDelete) cancelDeleteRef.current?.focus();
+    else if (wasConfirmingDelete.current) deleteButtonRef.current?.focus();
+    wasConfirmingDelete.current = confirmingDelete;
   }, [confirmingDelete]);
 
   async function handleDelete() {
@@ -128,6 +133,7 @@ export default function ReviewDetailPage() {
               Edit
             </Link>
             <button
+              ref={deleteButtonRef}
               type="button"
               className="btn btn-danger"
               onClick={() => setConfirmingDelete(true)}
